@@ -68,7 +68,7 @@ describe('SensorListPage pagination', () => {
     expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Prev' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled()
-    expect(screen.getAllByRole('link', { name: /^View / })).toHaveLength(10)
+    expect(screen.getAllByRole('link', { name: / Sensor \d+$/ })).toHaveLength(10)
   })
 
   it('moves forward and updates the rows', async () => {

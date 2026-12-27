@@ -1,12 +1,28 @@
 .sensor-table__row {
-  cursor: pointer;
+  position: relative;
+}
+
+.sensor-table__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the link over the whole row so a click anywhere opens the sensor. */
+.sensor-table__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .sensor-table__row:hover {
   background: var(--color-muted-bg);
 }
 
-.sensor-table__row:focus-visible {
+.sensor-table__link:focus-visible {
+  outline: none;
+}
+
+.sensor-table__link:focus-visible::after {
   outline: 2px solid var(--color-focus);
   outline-offset: -2px;
 }
