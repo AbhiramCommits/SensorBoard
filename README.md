@@ -2,14 +2,14 @@
 
 [![CI](https://github.com/AbhiramCommits/SensorBoard/actions/workflows/ci.yml/badge.svg)](https://github.com/AbhiramCommits/SensorBoard/actions/workflows/ci.yml)
 
-SensorBoard is a full-stack telemetry dashboard: a React 18 + TypeScript single-page app (built with Vite) that visualizes sensor readings served by a FastAPI backend, **TelemetryAPI**. It supports server-side search, filtering, date ranges, and pagination over a PostgreSQL database (SQLite for local dev), with a sensor list view and a per-sensor detail view featuring a live line chart. The UI contract is captured as ASCII wire-frames in `docs/wireframe.md`, the API contract as an OpenAPI 3.1 spec in `openapi/telemetry.yaml` (with a CI check that fails on drift), and both are enforced by an automated test pyramid: 35 Vitest unit/component tests, 26 pytest backend tests, and 16 Playwright end-to-end tests including axe accessibility scans — all orchestrated by GitHub Actions, with production images published to GHCR.
+SensorBoard is a full-stack telemetry dashboard: a React 19 + TypeScript single-page app (built with Vite) that visualizes sensor readings served by a FastAPI backend, **TelemetryAPI**. It supports server-side search, filtering, date ranges, and pagination over a PostgreSQL database (SQLite for local dev), with a sensor list view and a per-sensor detail view featuring a live line chart. The UI contract is captured as ASCII wire-frames in `docs/wireframe.md`, the API contract as an OpenAPI 3.1 spec in `openapi/telemetry.yaml` (with a CI check that fails on drift), and both are enforced by an automated test pyramid: 35 Vitest unit/component tests, 26 pytest backend tests, and 16 Playwright end-to-end tests including axe accessibility scans — all orchestrated by GitHub Actions, with production images published to GHCR.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     subgraph Browser
-        SPA[React 18 + TypeScript SPA<br/>Vite build, served by nginx:alpine]
+        SPA[React 19 + TypeScript SPA<br/>Vite build, served by nginx:alpine]
     end
     subgraph Backend
         API[FastAPI TelemetryAPI<br/>SQLAlchemy 2.0 / Pydantic v2]
