@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Sensor } from '../api/client'
 import { formatDateTimeUtc, formatReading } from '../utils/format'
 import { StatusBadge } from './StatusBadge'
@@ -5,7 +6,7 @@ import './SensorTable.css'
 
 interface SensorTableProps {
   sensors: Sensor[]
-  onSelectSensor: (id: string) => void
+  sensorHref: (id: string) => string
 }
 
 const COLUMNS = [
@@ -16,7 +17,7 @@ const COLUMNS = [
   { key: 'updated_at', label: 'Updated At' },
 ] as const
 
-export function SensorTable({ sensors, onSelectSensor }: SensorTableProps) {
+export function SensorTable({ sensors, sensorHref }: SensorTableProps) {
   return (
     <div className="table-scroll">
       <table className="sensor-table">
@@ -32,21 +33,12 @@ export function SensorTable({ sensors, onSelectSensor }: SensorTableProps) {
         </thead>
         <tbody>
           {sensors.map((sensor) => (
-            <tr
-              key={sensor.id}
-              className="sensor-table__row"
-              tabIndex={0}
-              role="link"
-              aria-label={`View ${sensor.name}`}
-              onClick={() => onSelectSensor(sensor.id)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault()
-                  onSelectSensor(sensor.id)
-                }
-              }}
-            >
-              <td data-label="Name">{sensor.name}</td>
+            <tr key={sensor.id} className="sensor-table__row">
+              <td data-label="Name">
+                <Link className="sensor-table__link" to={sensorHref(sensor.id)}>
+                  {sensor.name}
+                </Link>
+              </td>
               <td data-label="Type">{sensor.type}</td>
               <td data-label="Status">
                 <StatusBadge status={sensor.status} />

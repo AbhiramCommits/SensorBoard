@@ -27,7 +27,7 @@ test('reaches the filters and a table row with keyboard-only navigation', async 
 
   await tabUntil(
     page,
-    () => document.activeElement?.classList.contains('sensor-table__row') ?? false,
+    () => document.activeElement?.classList.contains('sensor-table__link') ?? false,
   )
   await page.keyboard.press('Enter')
 

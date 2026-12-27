@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import type { ListSensorsParams } from '../api/client'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorBanner } from '../components/ErrorBanner'
@@ -21,7 +21,6 @@ import './SensorListPage.css'
 
 export function SensorListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const navigate = useNavigate()
   const filters = useMemo(() => parseSensorListFilters(searchParams), [searchParams])
 
   const applyFilterPatch = useCallback(
@@ -65,12 +64,12 @@ export function SensorListPage() {
 
   const { data, isPending, isError, error, refetch } = useSensors(apiParams)
 
-  const openSensor = useCallback(
+  const sensorHref = useCallback(
     (id: string) => {
       const query = searchParams.toString()
-      navigate(query === '' ? `/sensors/${id}` : `/sensors/${id}?${query}`)
+      return query === '' ? `/sensors/${id}` : `/sensors/${id}?${query}`
     },
-    [navigate, searchParams],
+    [searchParams],
   )
 
   return (
@@ -112,7 +111,7 @@ export function SensorListPage() {
           />
         ) : data && data.items.length > 0 ? (
           <>
-            <SensorTable sensors={data.items} onSelectSensor={openSensor} />
+            <SensorTable sensors={data.items} sensorHref={sensorHref} />
             <Pagination
               page={filters.page}
               pageSize={filters.pageSize}
